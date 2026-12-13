@@ -10,9 +10,9 @@ export default function InquiryForm() {
   const field = (name) => ({ value: values[name], onChange: (event) => setField(name, event.target.value), error: Boolean(errors[name]), helperText: errors[name] || ' ' });
 
   return <Box component="form" onSubmit={submit} noValidate sx={{ bgcolor: 'white', border: '1px solid', borderColor: 'divider', borderRadius: 4, p: { xs: 3, sm: 4, md: 5 } }}>
-    <Stack spacing={1} sx={{ mb: 3 }}><Typography variant="h5">Reserve a Free Session</Typography><Typography color="text.secondary">Share your event details and preferred session time. Fields marked * are required.</Typography></Stack>
+    <Stack spacing={1} sx={{ mb: 3 }}><Typography variant="h5">Request a Free Session</Typography><Typography color="text.secondary">Share your event details and preferred session time. Fields marked * are required.</Typography></Stack>
     <Alert severity="info" sx={{ mb: 3 }}>Free sessions depend on availability. Available times are checked again when you reserve. Times shown are in your device's local time zone.</Alert>
-    {confirmation && <Alert severity="success" role="status" sx={{ mb: 3 }}>Thanks, {confirmation.name}! Your free session is reserved. Booking reference: {confirmation.reference}. No confirmation email is sent yet.</Alert>}
+    {confirmation && <Alert severity="success" role="status" sx={{ mb: 3 }}>Thanks, {confirmation.name}! Your request is pending approval. Booking reference: {confirmation.reference}. No confirmation email is sent yet.</Alert>}
     {availabilityError && <Alert severity="error" sx={{ mb: 3 }}>{availabilityError}</Alert>}
     {errors.form && <Alert severity="error" sx={{ mb: 3 }}>{errors.form}</Alert>}
     <Grid container spacing={2}>
@@ -28,8 +28,8 @@ export default function InquiryForm() {
       <Grid size={{ xs: 12 }}><TextField fullWidth multiline minRows={4} label="Additional notes" placeholder="Tell us anything else we should know." {...field('notes')} /></Grid>
     </Grid>
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' }, mt: 3 }}>
-      <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 390 }}>Your reservation is saved when an available session is confirmed. No email is sent yet.</Typography>
-      <Button type="submit" disabled={loading} variant="contained" size="large" endIcon={loading ? <CircularProgress size={17} color="inherit" /> : <ArrowForwardIcon />}>Reserve free session</Button>
+      <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 390 }}>An administrator will review your request before reserving the slot. No email is sent yet.</Typography>
+      <Button type="submit" disabled={loading} variant="contained" size="large" endIcon={loading ? <CircularProgress size={17} color="inherit" /> : <ArrowForwardIcon />}>Request free session</Button>
     </Stack>
   </Box>;
 }

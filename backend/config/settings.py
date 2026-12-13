@@ -10,10 +10,14 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env', interpolate=False)
 
 
 # Quick-start development settings - unsuitable for production
@@ -42,6 +46,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'bookings.storage.StorageErrors',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -74,12 +79,27 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
+db_fields = ('SUPABASE_DB_HOST', 'SUPABASE_DB_USER', 'SUPABASE_DB_PASSWORD')
+local_sqlite = os.getenv('AFTERGLOW_LOCAL') == '1'
+if not local_sqlite:
+    if not all(os.getenv(key) for key in db_fields):
+        raise ImproperlyConfigured('Configure Supabase in backend/.env or explicitly set AFTERGLOW_LOCAL=1 for offline SQLite.')
+    database = {
+        'ENGINE': 'django.db.backends.postgresql',
+        'HOST': os.environ['SUPABASE_DB_HOST'],
+        'USER': os.environ['SUPABASE_DB_USER'],
+        'PASSWORD': os.environ['SUPABASE_DB_PASSWORD'],
+        'PORT': '5432',
+        'NAME': 'postgres',
+        'OPTIONS': {'sslmode': 'require', 'connect_timeout': 10},
+    }
+else:
+    database = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
-}
+
+DATABASES = {'default': database}
 
 
 # Password validation
@@ -122,3 +142,20 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:3000').rstrip('/')
+CSRF_TRUSTED_ORIGINS = [FRONTEND_URL]
+EMAIL_HOST = os.getenv('EMAIL_HOST', '')
+EMAIL_BACKEND = ('django.core.mail.backends.smtp.EmailBackend' if EMAIL_HOST
+                 else 'django.core.mail.backends.console.EmailBackend')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', 587))
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', '1') == '1'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'Afterglow <studio@localhost>')
+EMAIL_TIMEOUT = 10
+
+SUPABASE_URL = os.getenv('SUPABASE_URL', '') if not local_sqlite else ''
+SUPABASE_SECRET_KEY = os.getenv('SUPABASE_SECRET_KEY', '') if not local_sqlite else ''
