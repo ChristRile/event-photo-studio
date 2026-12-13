@@ -28,3 +28,6 @@ htmlcov/
 # Django generated files
 staticfiles/
 media/
+.env
+.env.*
+!.env.example

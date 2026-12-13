@@ -9,7 +9,7 @@ import AccountNoticeButton from '../molecules/AccountNoticeButton';
 const links = [
   { label: 'Home', to: '/' },
   { label: 'How it works', to: '/#how-it-works' },
-  { label: 'Sample dashboard', to: '/dashboard' },
+  { label: 'Sample dashboard', to: '/sample/dashboard' },
 ];
 
 export default function SiteHeader() {

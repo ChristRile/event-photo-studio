@@ -1,0 +1,139 @@
+.studio .manage,
+.studio .summary {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(310px, 1fr) minmax(0, 2fr);
+  align-items: start;
+}
+.studio .manage.request {
+  max-width: 960px;
+  margin: 0 auto;
+  grid-template-columns: 1fr 1.3fr;
+}
+.studio .manage > aside {
+  position: sticky;
+  top: 12px;
+}
+.studio .summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 28px 0 6px;
+  gap: 14px;
+}
+.studio .summary > * {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: left;
+  color: var(--muted);
+}
+.studio .summary strong {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(19px, 2vw, 26px);
+  margin-top: 10px;
+}
+.studio .summary button[aria-pressed='true'] {
+  background: #e5e1fb;
+  border-color: var(--purple);
+}
+.studio .month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 5px;
+}
+.studio .month-grid button {
+  position: relative;
+  min-height: 36px;
+  padding: 4px 0;
+}
+.studio .month-grid button.held:after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.studio .month-grid small {
+  padding: 6px 0;
+}
+.studio .booking-calendar {
+  margin-bottom: 14px;
+}
+.studio .booking-calendar .row button {
+  font-size: 23px;
+}
+.studio .manage input[type='search'],
+.studio .manage select {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.studio .manage input[type='search'] {
+  min-width: 140px;
+  flex: 1;
+}
+.studio .reservation .row:first-child {
+  margin-top: 0;
+}
+.studio .reservation .row:last-child {
+  margin-bottom: 0;
+}
+.studio .reservation form {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.studio .pill.pending {
+  background: #f8e9aa;
+}
+.studio .pill.reserved {
+  background: #e5e1fb;
+}
+.studio .pill.rejected,
+.studio .pill.cancelled {
+  background: #f9d6c8;
+}
+@media (max-width: 760px) {
+  .studio .manage,
+  .studio .manage.request {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .studio .summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .studio .summary > * {
+    padding: 14px;
+  }
+  .studio .manage > aside {
+    position: static;
+  }
+  .studio .manage select {
+    width: 100%;
+  }
+}
+
+.studio .edit-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 12px;
+}
+.studio .reservation textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 6px;
+  padding: 12px;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.studio .reservation input:read-only:not([type='checkbox']) { background: #f9f6ef; }

@@ -4,6 +4,9 @@ from .models import Event
 
 
 class EventBookingSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        return Event.objects.create(status=Event.Status.PENDING, **validated_data)
+
     class Meta:
         model = Event
         fields = ('id', 'client_name', 'client_email', 'event_type', 'guest_count', 'notes', 'starts_at', 'ends_at', 'status', 'created_at')

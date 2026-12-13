@@ -38,7 +38,7 @@ class EventBookingTests(APITestCase):
         payload = {**self.payload(), 'guest_count': 80, 'notes': 'Outdoor ceremony'}
         response = self.client.post(self.url, payload, format='json')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data['status'], Event.Status.RESERVED)
+        self.assertEqual(response.data['status'], Event.Status.PENDING)
         self.assertEqual(Event.objects.get().guest_count, 80)
         self.assertEqual(Event.objects.get().notes, 'Outdoor ceremony')
         self.assertEqual(Event.objects.count(), 1)
